@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Earn Hub Admin Panel - approve or reject individual video access requests." />
+  <title>Earn Hub | Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page">
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <header class="site-header" id="top">
+    <nav class="navbar container">
+      <a class="brand" href="index.html" aria-label="Earn Hub Home">
+        <span class="brand-mark">EH</span>
+        <span class="brand-text">Earn Hub</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Customer Website</a>
+        <a href="index.html#videos">Videos</a>
+        <a href="index.html#account">Customer Login</a>
+        <a href="admin.html" class="active-link">Admin Panel</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="admin-hero section">
+      <div class="container admin-title-grid">
+        <div class="reveal visible">
+          <span class="eyebrow">Separate Admin Page</span>
+          <h1>Earn Hub Admin Panel</h1>
+          <p>Manage individual video lessons, view customer requests, approve or reject access, and keep the customer side clean.</p>
+        </div>
+        <div class="sinhala-note small-note reveal visible">
+          <span class="eyebrow">පාලක උපදෙස්</span>
+          <p>මෙම page එකෙන් පමණක් admin වැඩ කරන්න. Customer side එක `index.html` තුළ තිබෙන අතර, video request එකක් pending වූ පසු මෙහි Approve හෝ Reject කරන්න.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section admin-panel-section" id="admin">
+      <div class="container admin-grid">
+        <div class="admin-login-card reveal visible" id="adminLoginBox">
+          <span class="eyebrow">Admin Login</span>
+          <h2>Login to manage video access</h2>
+          <p>This is a static demo admin panel. Real paid-video systems need a secure backend, database and protected video hosting.</p>
+          <form class="form" id="adminLoginForm">
+            <label>Admin Email<input type="email" id="adminEmail" required placeholder="admin@earnhub.lk" /></label>
+            <label>Admin Code<input type="password" id="adminCode" required placeholder="1234" /></label>
+            <button class="btn btn-primary full" type="submit">Login as Admin</button>
+            <p class="form-note" id="adminLoginMessage">Demo login is shown in README.md.</p>
+          </form>
+        </div>
+
+        <div class="admin-panel reveal visible" id="adminPanel">
+          <div class="dashboard-head">
+            <div>
+              <span class="eyebrow">Admin Dashboard</span>
+              <h2>Requests, Videos and Reports</h2>
+            </div>
+            <button class="btn btn-soft" id="adminLogoutBtn">Logout Admin</button>
+          </div>
+
+          <div class="dash-grid admin-stats">
+            <article><span>👥</span><strong id="adminMembers">0</strong><small>Total Members</small></article>
+            <article><span>🎬</span><strong id="adminVideos">0</strong><small>Total Videos</small></article>
+            <article><span>⏳</span><strong id="adminPending">0</strong><small>Pending Requests</small></article>
+            <article><span>✅</span><strong id="adminApproved">0</strong><small>Approved Requests</small></article>
+            <article><span>💰</span><strong id="adminIncome">LKR 0</strong><small>Approved Value</small></article>
+          </div>
+
+          <div class="admin-columns">
+            <div class="dashboard-section">
+              <div class="section-line-head">
+                <h3>Payment / Access Requests</h3>
+                <button class="btn btn-soft" id="clearRejectedBtn" type="button">Clear Rejected</button>
+              </div>
+              <div id="adminRequests" class="request-list empty-state">No requests yet.</div>
+            </div>
+
+            <div class="dashboard-section">
+              <h3>Video Management</h3>
+              <form class="form compact" id="addVideoForm">
+                <label>Video Name<input type="text" id="newVideoTitle" required placeholder="New video title" /></label>
+                <label>Short Description<textarea id="newVideoDescription" required placeholder="Write a short description"></textarea></label>
+                <label>Price<input type="number" id="newVideoPrice" min="0" required placeholder="1500" /></label>
+                <label>Level<input type="text" id="newVideoLevel" required placeholder="Beginner / Basic / Intermediate" /></label>
+                <button class="btn btn-primary full" type="submit">Add Video</button>
+                <p class="form-note" id="addVideoMessage"></p>
+              </form>
+              <div id="adminVideoList" class="mini-video-list"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-section reports-box">
+            <h3>Admin Notes</h3>
+            <p>When a customer requests a video, the request becomes Pending. After manual WhatsApp/payment confirmation, click Approve to unlock only that selected video for that user. Click Reject if the confirmation is not valid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer compact-footer">
+    <div class="container footer-bottom">© <span id="year"></span> Earn Hub Admin Panel. Static demo only.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
